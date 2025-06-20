@@ -7,6 +7,7 @@ import 'dart:io';
 
 class AddPostScreen extends StatefulWidget {
   final int userId;
+
   const AddPostScreen({Key? key, required this.userId}) : super(key: key);
 
   @override
@@ -41,7 +42,8 @@ class _AddPostScreenState extends State<AddPostScreen> {
               TextFormField(
                 decoration: const InputDecoration(labelText: 'Caption'),
                 onSaved: (v) => _caption = v,
-                validator: (v) => v == null || v.isEmpty ? 'Enter caption' : null,
+                validator: (v) =>
+                    v == null || v.isEmpty ? 'Enter caption' : null,
               ),
               const SizedBox(height: 16),
               Align(
@@ -94,8 +96,10 @@ class _AddPostScreenState extends State<AddPostScreen> {
                           setState(() => _loading = false);
                           if (result != null) {
                             // Refresh feed
-                            if (mounted) {
+                            if (context.mounted) {
                               context.read<FeedCubit>().fetchFeed();
+                              FeedCubit(PostsService(), widget.userId)
+                                  .fetchFeed();
                               Navigator.of(context).pop();
                             }
                           } else {
@@ -111,4 +115,4 @@ class _AddPostScreenState extends State<AddPostScreen> {
       ),
     );
   }
-} 
+}

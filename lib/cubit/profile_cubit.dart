@@ -6,6 +6,7 @@ import '../api/profile_service.dart';
 abstract class ProfileState {}
 class ProfileInitial extends ProfileState {}
 class ProfileLoading extends ProfileState {}
+class ProfileUpdateSuccess extends ProfileState {}
 class ProfileLoaded extends ProfileState {
   final UserProfileDto profile;
   final List<FollowerDto> followers;

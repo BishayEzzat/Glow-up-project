@@ -60,6 +60,7 @@ class ChatListScreen extends StatelessWidget {
           },
         ),
         floatingActionButton: FloatingActionButton(
+          heroTag: null,
           onPressed: () async {
             final controller = TextEditingController();
             final result = await showDialog<Map<String, dynamic>>(

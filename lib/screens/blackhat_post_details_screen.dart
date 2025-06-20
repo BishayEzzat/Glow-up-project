@@ -25,7 +25,12 @@ class _BlackHatPostDetailsScreenState extends State<BlackHatPostDetailsScreen> {
     return BlocProvider(
       create: (_) => BlackHatCubit(BlackHatService())..fetchComments(widget.post.postId),
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.post.caption ?? 'BlackHat Post')),
+        backgroundColor: const Color(0xFF262424),
+        appBar: AppBar(
+          title: Text(widget.post.caption ?? 'BlackHat Post', style: const TextStyle(color: Color(0xFFFFFF0D))),
+          backgroundColor: const Color(0xFF262424),
+          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
+        ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -34,28 +39,28 @@ class _BlackHatPostDetailsScreenState extends State<BlackHatPostDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.post.caption ?? '', style: Theme.of(context).textTheme.titleLarge),
+                  Text(widget.post.caption ?? '', style: const TextStyle(color: Color(0xFFFFFF0D))),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.thumb_up),
+                        icon: const Icon(Icons.thumb_up, color: Color(0xFFFF0000)),
                         onPressed: () async {
                           await context.read<BlackHatCubit>().likePost(widget.post.postId, widget.userId);
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Liked post')));
                         },
                       ),
-                      Text('${widget.post.likesCount}'),
+                      Text('${widget.post.likesCount}', style: const TextStyle(color: Color(0xFFFFFF0D))),
                       const SizedBox(width: 16),
                       IconButton(
-                        icon: const Icon(Icons.thumb_down),
+                        icon: const Icon(Icons.thumb_down, color: Color(0xFFFF0000)),
                         onPressed: () async {
                           await context.read<BlackHatCubit>().unlikePost(widget.post.postId, widget.userId);
                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Unliked post')));
                         },
                       ),
                       const Spacer(),
-                      Text(widget.post.date ?? ''),
+                      Text(widget.post.date ?? '', style: const TextStyle(color: Color(0xFFFFFF0D))),
                     ],
                   ),
                 ],

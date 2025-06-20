@@ -22,8 +22,11 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
     return BlocProvider(
       create: (_) => UserSearchCubit(UserService())..getAllUsers(),
       child: Scaffold(
+        backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: const Text('User Search'),
+          title: const Text('User Search', style: TextStyle(color: Color(0xFF939393))),
+          backgroundColor: const Color(0xFF262424),
+          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
         ),
         body: Column(
           children: [
@@ -34,13 +37,20 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
                   Expanded(
                     child: TextField(
                       controller: _controller,
-                      decoration: const InputDecoration(hintText: 'Search users...'),
+                      decoration: const InputDecoration(
+                        hintText: 'Search users...',
+                        hintStyle: TextStyle(color: Color(0xFF939393)),
+                        filled: true,
+                        fillColor: Color(0xFF262424),
+                        border: OutlineInputBorder(),
+                      ),
+                      style: const TextStyle(color: Color(0xFF939393)),
                       onChanged: (v) => setState(() => _searchTerm = v),
                       onSubmitted: (v) => context.read<UserSearchCubit>().searchUsers(v),
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.search),
+                    icon: const Icon(Icons.search, color: Color(0xFFFF0000)),
                     onPressed: () => context.read<UserSearchCubit>().searchUsers(_controller.text),
                   ),
                 ],

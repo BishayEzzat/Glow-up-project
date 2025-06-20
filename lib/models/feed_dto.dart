@@ -1,3 +1,12 @@
+const String kBaseUrl = 'https://glowup.runasp.net';
+
+String fullImageUrl(String? url) {
+  if (url == null || url.isEmpty) return '';
+  if (url.startsWith('http')) return url;
+  if (url.startsWith('/')) return kBaseUrl + url;
+  return '$kBaseUrl/$url';
+}
+
 class FeedDto {
   final int postId;
   final String? caption;
@@ -62,11 +71,11 @@ class FeedDto {
         postId: json['postId'] as int,
         caption: json['caption'] as String?,
         filesUrls: (json['filesUrls'] as List?)
-            ?.map((e) => e as String)
+            ?.map((e) => fullImageUrl(e as String?))
             .toList(),
         userId: json['userId'] is int ? json['userId'] : int.parse(json['userId'].toString()),
         userName: json['userName'] as String?,
-        userImage: json['userImage'] as String?,
+        userImage: fullImageUrl(json['userImage'] as String?),
         reactionsCount: json['reactionsCount'] as int? ?? 0,
         commentsCount: json['commentsCount'] as int? ?? 0,
         sharesCount: json['sharesCount'] as int? ?? 0,

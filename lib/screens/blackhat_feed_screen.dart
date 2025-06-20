@@ -127,6 +127,7 @@ class AddBlackHatFAB extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
+      heroTag: null,
       onPressed: () {
         Navigator.of(context).push(
           MaterialPageRoute(

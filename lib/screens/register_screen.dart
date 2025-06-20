@@ -20,16 +20,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF262424),
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppTheme.backgroundColor,
-              AppTheme.surfaceColor,
-            ],
-          ),
+          color: Color(0xFF262424),
         ),
         child: SafeArea(
           child: Center(
@@ -42,10 +36,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppTheme.cardColor.withOpacity(0.5),
+                      color: const Color(0xFF262424),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppTheme.primaryColor.withOpacity(0.3),
+                        color: const Color(0xFFFF0000),
                         width: 1,
                       ),
                     ),
@@ -56,22 +50,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           child: Icon(
                             Icons.auto_awesome,
                             size: 48,
-                            color: AppTheme.primaryColor,
+                            color: const Color(0xFFFF0000),
                           ),
                         ),
                         const SizedBox(height: 16),
                         Text(
                           'GlowUp',
-                          style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                            color: AppTheme.primaryColor,
+                          style: TextStyle(
+                            color: Color(0xFF939393),
                             fontWeight: FontWeight.bold,
+                            fontSize: 32,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           'Join our community!',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppTheme.textSecondary,
+                          style: TextStyle(
+                            color: Color(0xFF939393),
                           ),
                         ),
                       ],
@@ -83,7 +78,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: AppTheme.cardColor,
+                      color: const Color(0xFF262424),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
@@ -100,9 +95,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         children: [
                           Text(
                             'Create Account',
-                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: AppTheme.textPrimary,
+                            style: TextStyle(
+                              color: Color(0xFF939393),
                               fontWeight: FontWeight.bold,
+                              fontSize: 24,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -112,14 +108,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'First Name',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.person_outline,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             onSaved: (v) => _firstName = v,
                             validator: (v) => v == null || v.isEmpty ? 'Please enter your first name' : null,
                           ),
@@ -129,14 +127,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Last Name',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.person_outline,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             onSaved: (v) => _lastName = v,
                             validator: (v) => v == null || v.isEmpty ? 'Please enter your last name' : null,
                           ),
@@ -146,14 +146,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Email',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.email_outlined,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             keyboardType: TextInputType.emailAddress,
                             onSaved: (v) => _email = v,
                             validator: (v) {
@@ -172,14 +174,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Gender',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.person_outline,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             onSaved: (v) => _gender = v,
                             validator: (v) => v == null || v.isEmpty ? 'Please enter your gender' : null,
                           ),
@@ -189,14 +193,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Password',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.lock_outlined,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                                  color: AppTheme.textSecondary,
+                                  color: Color(0xFFFF0000),
                                 ),
                                 onPressed: () {
                                   setState(() {
@@ -208,6 +213,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             obscureText: _obscurePassword,
                             onSaved: (v) => _password = v,
                             validator: (v) {
@@ -223,92 +229,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 32),
                           
                           // Register Button
-                          BlocConsumer<AuthCubit, AuthState>(
-                            listener: (context, state) {
-                              if (state is AuthAuthenticated) {
-                                // Navigate using GoRouter
-                                WidgetsBinding.instance.addPostFrameCallback((_) {
-                                  context.go('/main');
-                                });
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFFF0000),
+                              foregroundColor: const Color(0xFF262424),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            onPressed: () {
+                              if (_formKey.currentState?.validate() ?? false) {
+                                _formKey.currentState?.save();
+                                context.read<AuthCubit>().register(RegisterDto(firstName: _firstName, lastName: _lastName, email: _email, gender: _gender, password: _password));
                               }
                             },
-                            builder: (context, state) {
-                              if (state is AuthLoading) {
-                                return const SizedBox(
-                                  height: 50,
-                                  child: Center(child: CircularProgressIndicator()),
-                                );
-                              } else if (state is AuthError) {
-                                return Column(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: BoxDecoration(
-                                        color: AppTheme.errorColor.withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(
-                                          color: AppTheme.errorColor.withOpacity(0.3),
-                                        ),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.error_outline,
-                                            color: AppTheme.errorColor,
-                                            size: 20,
-                                          ),
-                                          const SizedBox(width: 8),
-                                          Expanded(
-                                            child: Text(
-                                              state.message,
-                                              style: TextStyle(
-                                                color: AppTheme.errorColor,
-                                                fontSize: 14,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 16),
-                                    ElevatedButton(
-                                      onPressed: () {
-                                        if (_formKey.currentState!.validate()) {
-                                          _formKey.currentState!.save();
-                                          context.read<AuthCubit>().register(
-                                                RegisterDto(
-                                                  firstName: _firstName,
-                                                  lastName: _lastName,
-                                                  email: _email,
-                                                  gender: _gender,
-                                                  password: _password,
-                                                ),
-                                              );
-                                        }
-                                      },
-                                      child: const Text('Try Again'),
-                                    ),
-                                  ],
-                                );
-                              }
-                              return ElevatedButton(
-                                onPressed: () {
-                                  if (_formKey.currentState!.validate()) {
-                                    _formKey.currentState!.save();
-                                    context.read<AuthCubit>().register(
-                                          RegisterDto(
-                                            firstName: _firstName,
-                                            lastName: _lastName,
-                                            email: _email,
-                                            gender: _gender,
-                                            password: _password,
-                                          ),
-                                        );
-                                  }
-                                },
-                                child: const Text('Create Account'),
-                              );
-                            },
+                            child: const Text('Register', style: TextStyle(color: Color(0xFF939393), fontWeight: FontWeight.bold)),
                           ),
                         ],
                       ),
@@ -322,16 +258,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     children: [
                       Text(
                         'Already have an account? ',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
+                        style: TextStyle(color: Color(0xFF939393)),
                       ),
                       TextButton(
                         onPressed: () => context.go('/login'),
                         child: Text(
                           'Sign In',
                           style: TextStyle(
-                            color: AppTheme.primaryColor,
+                            color: Color(0xFF939393),
                             fontWeight: FontWeight.w600,
                           ),
                         ),

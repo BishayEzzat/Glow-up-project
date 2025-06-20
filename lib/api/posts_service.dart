@@ -7,14 +7,23 @@ import 'api_client.dart';
 class PostsService {
   final ApiClient _client = ApiClient();
 
-  Future<List<FeedDto>> getAllPosts({required int userId, String? feel}) async {
+  Future<List<FeedDto>> getAllPosts({
+    required int userId,
+    String? feel,
+    int page = 1,
+    int pageSize = 10,
+  }) async {
     try {
-      final queryParameters = {'userId': userId, "feel": ''};
-      if (feel != null) {
-        queryParameters['feel'] = feel;
-      }
-      final response = await _client.dio
-          .get('/api/Posts/GetAllPosts', queryParameters: queryParameters);
+      final queryParameters = {
+        'userId': userId,
+        'feel': feel ?? '',
+        'page': page,
+        'pageSize': pageSize,
+      };
+      final response = await _client.dio.get(
+        '/api/Posts/GetAllPosts',
+        queryParameters: queryParameters,
+      );
       return (response.data as List).map((e) => FeedDto.fromJson(e)).toList();
     } catch (e) {
       return [];

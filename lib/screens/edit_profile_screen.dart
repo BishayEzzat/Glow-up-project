@@ -5,7 +5,9 @@ import '../api/profile_service.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final int userId;
-  const EditProfileScreen({Key? key, required this.userId}) : super(key: key);
+  const EditProfileScreen({super.key, required this.userId});
+
+
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
@@ -19,15 +21,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print('qqqqqqqqqqqqqqqqqqqqq');
     return BlocProvider(
       create: (_) => ProfileCubit(ProfileService())..fetchProfile(widget.userId),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Edit Profile')),
+        backgroundColor: const Color(0xFF262424),
+        appBar: AppBar(
+          title: const Text('Edit Profile', style: TextStyle(color: Color(0xFF939393))),
+          backgroundColor: const Color(0xFF262424),
+          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
+        ),
         body: BlocConsumer<ProfileCubit, ProfileState>(
           listener: (context, state) {
-            if (state is ProfileLoaded) {
-              Navigator.of(context).pop();
-            }
           },
           builder: (context, state) {
             if (state is ProfileLoading) {

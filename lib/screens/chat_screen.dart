@@ -23,7 +23,12 @@ class _ChatScreenState extends State<ChatScreen> {
     return BlocProvider(
       create: (_) => DirectMessageCubit(DirectMessageService())..fetchMessages(widget.currentUserId, widget.otherUserId),
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.userName)),
+        backgroundColor: const Color(0xFF262424),
+        appBar: AppBar(
+          title: Text(widget.userName, style: const TextStyle(color: Color(0xFF939393))),
+          backgroundColor: const Color(0xFF262424),
+          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
+        ),
         body: Column(
           children: [
             Expanded(
@@ -32,10 +37,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   if (state is DmLoading) {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state is DmError) {
-                    return Center(child: Text(state.message));
+                    return Center(child: Text(state.message, style: const TextStyle(color: Color(0xFFFFFF0D))));
                   } else if (state is DmMessagesLoaded) {
                     if (state.messages.isEmpty) {
-                      return const Center(child: Text('No messages yet.'));
+                      return const Center(child: Text('No messages yet.', style: TextStyle(color: Color(0xFFFFFF0D))));
                     }
                     return ListView.builder(
                       reverse: true,
@@ -49,10 +54,13 @@ class _ChatScreenState extends State<ChatScreen> {
                             margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: isMe ? Colors.blue[100] : Colors.grey[200],
+                              color: isMe ? const Color(0xFFFF0000) : const Color(0xFF262424),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: Text(msg.content ?? ''),
+                            child: Text(
+                              msg.content ?? '',
+                              style: const TextStyle(color: Color(0xFF939393)),
+                            ),
                           ),
                         );
                       },

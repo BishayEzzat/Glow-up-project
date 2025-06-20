@@ -21,16 +21,10 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF262424),
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppTheme.backgroundColor,
-              AppTheme.surfaceColor,
-            ],
-          ),
+          color: Color(0xFF262424),
         ),
         child: SafeArea(
           child: Center(
@@ -43,10 +37,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppTheme.cardColor.withOpacity(0.5),
+                      color: const Color(0xFF262424),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppTheme.primaryColor.withOpacity(0.3),
+                        color: const Color(0xFFFF0000),
                         width: 1,
                       ),
                     ),
@@ -57,22 +51,23 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Icon(
                             Icons.auto_awesome,
                             size: 48,
-                            color: AppTheme.primaryColor,
+                            color: const Color(0xFFFF0000),
                           ),
                         ),
                         const SizedBox(height: 16),
                         Text(
                           'GlowUp',
-                          style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                            color: AppTheme.primaryColor,
+                          style: TextStyle(
+                            color: Color(0xFF939393),
                             fontWeight: FontWeight.bold,
+                            fontSize: 32,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           'Welcome back!',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppTheme.textSecondary,
+                          style: TextStyle(
+                            color: Color(0xFF939393),
                           ),
                         ),
                       ],
@@ -84,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: AppTheme.cardColor,
+                      color: const Color(0xFF262424),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
@@ -101,9 +96,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           Text(
                             'Sign In',
-                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: AppTheme.textPrimary,
+                            style: TextStyle(
+                              color: Color(0xFF939393),
                               fontWeight: FontWeight.bold,
+                              fontSize: 24,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -113,14 +109,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Email',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.email_outlined,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             keyboardType: TextInputType.emailAddress,
                             onSaved: (v) => _email = v,
                             validator: (v) {
@@ -139,14 +137,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Password',
+                              labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
                                 Icons.lock_outlined,
-                                color: AppTheme.textSecondary,
+                                color: Color(0xFFFF0000),
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                                  color: AppTheme.textSecondary,
+                                  color: Color(0xFFFF0000),
                                 ),
                                 onPressed: () {
                                   setState(() {
@@ -158,6 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
+                            style: const TextStyle(color: Color(0xFF939393)),
                             obscureText: _obscurePassword,
                             onSaved: (v) => _password = v,
                             validator: (v) {
@@ -260,16 +260,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Text(
                         'Don\'t have an account? ',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
+                        style: TextStyle(color: Color(0xFF939393)),
                       ),
                       TextButton(
                         onPressed: () => context.go('/register'),
                         child: Text(
                           'Sign Up',
                           style: TextStyle(
-                            color: AppTheme.primaryColor,
+                            color: Color(0xFF939393),
                             fontWeight: FontWeight.w600,
                           ),
                         ),

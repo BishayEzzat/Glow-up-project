@@ -13,11 +13,14 @@ class NotificationsScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => NotificationCubit(NotificationService())..fetchNotifications(userId),
       child: Scaffold(
+        backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: const Text('Notifications'),
+          title: const Text('Notifications', style: TextStyle(color: Color(0xFF939393))),
+          backgroundColor: const Color(0xFF262424),
+          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
           actions: [
             IconButton(
-              icon: const Icon(Icons.done_all),
+              icon: const Icon(Icons.done_all, color: Color(0xFFFF0000)),
               tooltip: 'Mark all as read',
               onPressed: () => context.read<NotificationCubit>().markAllAsRead(userId),
             ),

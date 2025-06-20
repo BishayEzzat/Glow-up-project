@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/notification_cubit.dart';
 import '../api/notification_service.dart';
 import '../models/notification_dto.dart';
+import '../theme/app_theme.dart';
 
 class NotificationsScreen extends StatelessWidget {
   final int userId;
@@ -15,8 +17,11 @@ class NotificationsScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: const Text('Notifications', style: TextStyle(color: Color(0xFF939393))),
-          backgroundColor: const Color(0xFF262424),
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+          backgroundColor: AppTheme.surfaceColor,
           iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
           actions: [
             IconButton(

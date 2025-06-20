@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/blackhat_cubit.dart';
 import '../api/blackhat_service.dart';
+import '../theme/app_theme.dart';
 
 class AddBlackHatPostScreen extends StatefulWidget {
   final int userId;
@@ -23,7 +25,13 @@ class _AddBlackHatPostScreenState extends State<AddBlackHatPostScreen> {
     return BlocProvider(
       create: (_) => BlackHatCubit(BlackHatService()),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Add BlackHat Post')),
+        appBar: AppBar(
+          backgroundColor: AppTheme.surfaceColor,
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+        ),
         body: BlocConsumer<BlackHatCubit, BlackHatState>(
           listener: (context, state) {
             if (state is BlackHatLoaded) {
@@ -43,7 +51,11 @@ class _AddBlackHatPostScreenState extends State<AddBlackHatPostScreen> {
                 child: ListView(
                   children: [
                     TextFormField(
-                      decoration: const InputDecoration(labelText: 'Caption'),
+                      decoration: const InputDecoration(
+                        filled: true,
+                        fillColor: AppTheme.surfaceColor,
+                        labelText: 'Caption',
+                      ),
                       onSaved: (v) => _caption = v,
                       validator: (v) => v == null || v.isEmpty ? 'Enter caption' : null,
                     ),

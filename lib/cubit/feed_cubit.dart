@@ -45,13 +45,14 @@ class FeedCubit extends Cubit<FeedState> {
   FeedCubit(this._postsService, this.userId) : super(FeedInitial());
 
   Future<void> fetchFeed({String? feel}) async {
-    if (state is FeedLoading) return;
+    if (state is FeedLoading && feel == null) return;
 
     final currentState = state;
     int pageToFetch = 1;
     List<FeedDto> oldPosts = [];
+    bool isNewFilter = feel != null;
 
-    if (currentState is FeedLoaded && feel == null) {
+    if (currentState is FeedLoaded && !isNewFilter) {
       // This is a fetch for the next page
       if (currentState.hasReachedMax) return;
       pageToFetch = currentState.page + 1;

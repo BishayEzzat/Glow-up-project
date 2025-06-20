@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../api/posts_service.dart';
 import '../cubit/auth_cubit.dart';
+import '../cubit/feed_cubit.dart';
+import '../theme/app_theme.dart';
 import 'feed_screen.dart';
 import 'profile_screen.dart';
 import 'blackhat_feed_screen.dart';
@@ -39,7 +42,13 @@ class _MainShellState extends State<MainShell> {
           body: IndexedStack(
             index: _selectedIndex,
             children: [
-              _getScreen(0, () => FeedScreen(userId: 51)),
+              _getScreen(
+                  0,
+                  () => BlocProvider(
+                        create: (_) =>
+                            FeedCubit(PostsService(), userId!)..fetchFeed(),
+                        child: FeedScreen(userId: userId!),
+                      )),
               _getScreen(1, () => BlackHatFeedScreen(userId: userId!)),
               _getScreen(2, () => ChatListScreen(userId: userId!)),
               _getScreen(3, () => NotificationsScreen(userId: userId!)),
@@ -49,6 +58,7 @@ class _MainShellState extends State<MainShell> {
             ],
           ),
           bottomNavigationBar: BottomNavigationBar(
+            backgroundColor: AppTheme.surfaceColor,
             currentIndex: _selectedIndex,
             onTap: (index) => setState(() => _selectedIndex = index),
             type: BottomNavigationBarType.fixed,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../models/feed_dto.dart';
 import '../models/post_to_return_dto.dart';
 import '../cubit/comments_cubit.dart';
@@ -8,6 +9,7 @@ import '../api/posts_service.dart';
 import 'package:video_player/video_player.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:visibility_detector/visibility_detector.dart';
+import '../theme/app_theme.dart';
 
 class PostDetailsScreen extends StatefulWidget {
   final FeedDto post;
@@ -39,10 +41,69 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: const Text('Post Details',
-              style: TextStyle(color: Color(0xFFFFFF0D))),
-          backgroundColor: const Color(0xFF262424),
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+          backgroundColor: AppTheme.surfaceColor,
           iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.thumb_up,
+                  color: Color(0xFFFF0000)),
+              onPressed: _loading
+                  ? null
+                  : () async {
+                      setState(() => _loading = true);
+                      await postsService.likePost(
+                          widget.post.postId, 1);
+                      setState(() => _loading = false);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content: Text('Liked post')));
+                    },
+            ),
+            IconButton(
+              icon: const Icon(Icons.share, color: Color(0xFFFF0000)),
+              onPressed: _loading
+                  ? null
+                  : () async {
+                      setState(() => _loading = true);
+                      await postsService.sharePost(
+                          1, widget.post.postId);
+                      setState(() => _loading = false);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content: Text('Post shared')));
+                    },
+            ),
+            IconButton(
+              icon: Icon(_isFavorite ? Icons.star : Icons.star_border,
+                  color: const Color(0xFFFF0000)),
+              onPressed: _loading
+                  ? null
+                  : () async {
+                      setState(() => _loading = true);
+                      if (_isFavorite) {
+                        await postsService.deleteFavoritePost(
+                            1, widget.post.postId);
+                        setState(() => _isFavorite = false);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content:
+                                    Text('Removed from favorites')));
+                      } else {
+                        await postsService.addFavoritePost(
+                            1, widget.post.postId);
+                        setState(() => _isFavorite = true);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text('Added to favorites')));
+                      }
+                      setState(() => _loading = false);
+                    },
+            ),
+          ],
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,67 +168,12 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      IconButton(
-                        icon: const Icon(Icons.thumb_up,
-                            color: Color(0xFFFF0000)),
-                        onPressed: _loading
-                            ? null
-                            : () async {
-                                setState(() => _loading = true);
-                                await postsService.likePost(
-                                    widget.post.postId, 1);
-                                setState(() => _loading = false);
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text('Liked post')));
-                              },
-                      ),
                       Text('${widget.post.reactionsCount}',
                           style: const TextStyle(color: Color(0xFFFFFF0D))),
                       const SizedBox(width: 16),
-                      IconButton(
-                        icon: const Icon(Icons.share, color: Color(0xFFFF0000)),
-                        onPressed: _loading
-                            ? null
-                            : () async {
-                                setState(() => _loading = true);
-                                await postsService.sharePost(
-                                    1, widget.post.postId);
-                                setState(() => _loading = false);
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text('Post shared')));
-                              },
-                      ),
                       Text('${widget.post.sharesCount}',
                           style: const TextStyle(color: Color(0xFFFFFF0D))),
                       const Spacer(),
-                      IconButton(
-                        icon: Icon(_isFavorite ? Icons.star : Icons.star_border,
-                            color: const Color(0xFFFF0000)),
-                        onPressed: _loading
-                            ? null
-                            : () async {
-                                setState(() => _loading = true);
-                                if (_isFavorite) {
-                                  await postsService.deleteFavoritePost(
-                                      1, widget.post.postId);
-                                  setState(() => _isFavorite = false);
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                          content:
-                                              Text('Removed from favorites')));
-                                } else {
-                                  await postsService.addFavoritePost(
-                                      1, widget.post.postId);
-                                  setState(() => _isFavorite = true);
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                          content: Text('Added to favorites')));
-                                }
-                                setState(() => _loading = false);
-                              },
-                      ),
                     ],
                   ),
                 ],

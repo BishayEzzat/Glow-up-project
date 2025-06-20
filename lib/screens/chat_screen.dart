@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/direct_message_cubit.dart';
 import '../api/direct_message_service.dart';
 import '../models/message_dto.dart';
+import '../theme/app_theme.dart';
 
 class ChatScreen extends StatefulWidget {
   final int otherUserId;
@@ -25,9 +27,20 @@ class _ChatScreenState extends State<ChatScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: Text(widget.userName, style: const TextStyle(color: Color(0xFF939393))),
-          backgroundColor: const Color(0xFF262424),
+          backgroundColor: AppTheme.surfaceColor,
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
           iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.videocam_outlined),
+              onPressed: () {
+                // TODO: Implement video call functionality
+              },
+            ),
+          ],
         ),
         body: Column(
           children: [
@@ -70,38 +83,43 @@ class _ChatScreenState extends State<ChatScreen> {
                 },
               ),
             ),
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _controller,
-                        decoration: const InputDecoration(hintText: 'Type a message...'),
-                      ),
-                    ),
-                    _sending
-                        ? const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 8.0),
-                            child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-                          )
-                        : IconButton(
-                            icon: const Icon(Icons.send),
-                            onPressed: () async {
-                              if (_controller.text.trim().isEmpty) return;
-                              setState(() => _sending = true);
-                              await context.read<DirectMessageCubit>().sendMessage(widget.currentUserId, widget.otherUserId, _controller.text.trim());
-                              _controller.clear();
-                              setState(() => _sending = false);
-                            },
-                          ),
-                  ],
-                ),
-              ),
-            ),
+            _buildMessageInput(context),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildMessageInput(BuildContext context) {
+    return Container(
+      color: AppTheme.surfaceColor,
+      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              decoration: const InputDecoration.collapsed(
+                hintText: 'Send a message...',
+              ),
+            ),
+          ),
+          _sending
+              ? const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8.0),
+                  child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                )
+              : IconButton(
+                  icon: const Icon(Icons.send),
+                  onPressed: () async {
+                    if (_controller.text.trim().isEmpty) return;
+                    setState(() => _sending = true);
+                    await context.read<DirectMessageCubit>().sendMessage(widget.currentUserId, widget.otherUserId, _controller.text.trim());
+                    _controller.clear();
+                    setState(() => _sending = false);
+                  },
+                ),
+        ],
       ),
     );
   }

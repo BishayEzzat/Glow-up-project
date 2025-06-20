@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/user_search_cubit.dart';
 import '../api/user_service.dart';
 import '../models/user_return_dto.dart';
 import 'profile_screen.dart';
+import '../theme/app_theme.dart';
 
 class UserSearchScreen extends StatefulWidget {
   final int userId;
@@ -24,8 +26,11 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: const Text('User Search', style: TextStyle(color: Color(0xFF939393))),
-          backgroundColor: const Color(0xFF262424),
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+          backgroundColor: AppTheme.surfaceColor,
           iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
         ),
         body: Column(
@@ -37,11 +42,11 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
                   Expanded(
                     child: TextField(
                       controller: _controller,
-                      decoration: const InputDecoration(
-                        hintText: 'Search users...',
-                        hintStyle: TextStyle(color: Color(0xFF939393)),
+                      decoration: InputDecoration(
                         filled: true,
-                        fillColor: Color(0xFF262424),
+                        fillColor: AppTheme.surfaceColor,
+                        hintText: 'Search for users...',
+                        hintStyle: const TextStyle(color: Color(0xFF939393)),
                         border: OutlineInputBorder(),
                       ),
                       style: const TextStyle(color: Color(0xFF939393)),

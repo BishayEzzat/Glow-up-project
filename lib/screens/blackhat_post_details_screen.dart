@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../models/bh_post_to_return_dto.dart';
 import '../cubit/blackhat_cubit.dart';
 import '../api/blackhat_service.dart';
 import '../models/bh_comment_to_return_dto.dart';
+import '../cubit/comments_cubit.dart';
+import '../api/comments_service.dart';
+import '../theme/app_theme.dart';
 import 'dart:io'; // Needed for File if displaying local images
 import 'package:image_picker/image_picker.dart';
 
@@ -25,11 +29,13 @@ class _BlackHatPostDetailsScreenState extends State<BlackHatPostDetailsScreen> {
     return BlocProvider(
       create: (_) => BlackHatCubit(BlackHatService())..fetchComments(widget.post.postId),
       child: Scaffold(
-        backgroundColor: const Color(0xFF262424),
+        backgroundColor: Colors.white,
         appBar: AppBar(
-          title: Text(widget.post.caption ?? 'BlackHat Post', style: const TextStyle(color: Color(0xFFFFFF0D))),
-          backgroundColor: const Color(0xFF262424),
-          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
+          backgroundColor: AppTheme.surfaceColor,
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

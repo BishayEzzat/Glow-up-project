@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/blackhat_cubit.dart';
 import '../api/blackhat_service.dart';
 import '../models/bh_post_to_return_dto.dart';
+import '../theme/app_theme.dart';
 import 'blackhat_post_details_screen.dart';
 import 'add_blackhat_post_screen.dart';
 
@@ -15,7 +17,13 @@ class BlackHatFeedScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => BlackHatCubit(BlackHatService())..fetchPosts(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('BlackHat Feed')),
+        appBar: AppBar(
+          backgroundColor: AppTheme.surfaceColor,
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+        ),
         body: BlocBuilder<BlackHatCubit, BlackHatState>(
           builder: (context, state) {
             if (state is BlackHatLoading) {
@@ -41,6 +49,7 @@ class BlackHatFeedScreen extends StatelessWidget {
                         );
                       },
                       child: Card(
+                        color: AppTheme.surfaceColor,
                         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         child: Padding(
                           padding: const EdgeInsets.all(12.0),

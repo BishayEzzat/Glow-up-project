@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../api/posts_service.dart';
 import '../cubit/feed_cubit.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
+import '../theme/app_theme.dart';
 
 class AddPostScreen extends StatefulWidget {
   final int userId;
@@ -32,7 +34,13 @@ class _AddPostScreenState extends State<AddPostScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Post')),
+      appBar: AppBar(
+        backgroundColor: AppTheme.surfaceColor,
+        title: SvgPicture.asset(
+          'assets/second_logo.svg',
+          height: 30,
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Form(
@@ -40,7 +48,11 @@ class _AddPostScreenState extends State<AddPostScreen> {
           child: Column(
             children: [
               TextFormField(
-                decoration: const InputDecoration(labelText: 'Caption'),
+                decoration: const InputDecoration(
+                  filled: true,
+                  fillColor: AppTheme.surfaceColor,
+                  labelText: 'Caption',
+                ),
                 onSaved: (v) => _caption = v,
                 validator: (v) =>
                     v == null || v.isEmpty ? 'Enter caption' : null,
@@ -97,9 +109,7 @@ class _AddPostScreenState extends State<AddPostScreen> {
                           if (result != null) {
                             // Refresh feed
                             if (context.mounted) {
-                              context.read<FeedCubit>().fetchFeed();
-                              FeedCubit(PostsService(), widget.userId)
-                                  .fetchFeed();
+                              context.read<FeedCubit>().refreshFeed();
                               Navigator.of(context).pop();
                             }
                           } else {

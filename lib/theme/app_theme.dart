@@ -9,7 +9,7 @@ class AppTheme {
   
   // Background colors for dark theme
   static const Color backgroundColor = Color(0xFF0F0F23); // Dark background
-  static const Color surfaceColor = Color(0xFF1A1A2E); // Slightly lighter surface
+  static const Color surfaceColor = Color(0xFF151414); // Slightly lighter surface
   static const Color cardColor = Color(0xFF16213E); // Card background
   
   // Text colors

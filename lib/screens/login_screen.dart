@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../cubit/auth_cubit.dart';
 import '../models/login_dto.dart';
@@ -48,10 +49,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         Hero(
                           tag: 'logo-login',
-                          child: Icon(
-                            Icons.auto_awesome,
-                            size: 48,
-                            color: const Color(0xFFFF0000),
+                          child: SvgPicture.asset(
+                            'assets/first_logo.svg.svg',
+                            height: 48,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -108,6 +108,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           // Email Field
                           TextFormField(
                             decoration: InputDecoration(
+                              filled: true,
+                              fillColor: AppTheme.surfaceColor,
                               labelText: 'Email',
                               labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(
@@ -136,6 +138,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           // Password Field
                           TextFormField(
                             decoration: InputDecoration(
+                              filled: true,
+                              fillColor: AppTheme.surfaceColor,
                               labelText: 'Password',
                               labelStyle: const TextStyle(color: Color(0xFF939393)),
                               prefixIcon: Icon(

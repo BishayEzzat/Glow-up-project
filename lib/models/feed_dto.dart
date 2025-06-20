@@ -20,6 +20,7 @@ class FeedDto {
   final bool isShared;
   final String? date;
   final String? postType;
+  final FeedDto? sharedPost;
 
   FeedDto({
     required this.postId,
@@ -34,6 +35,7 @@ class FeedDto {
     required this.isShared,
     this.date,
     this.postType,
+    this.sharedPost,
   });
 
   FeedDto copyWith({
@@ -49,6 +51,7 @@ class FeedDto {
     bool? isShared,
     String? date,
     String? postType,
+    FeedDto? sharedPost,
   }) {
     return FeedDto(
       postId: postId ?? this.postId,
@@ -63,17 +66,19 @@ class FeedDto {
       isShared: isShared ?? this.isShared,
       date: date ?? this.date,
       postType: postType ?? this.postType,
+      sharedPost: sharedPost ?? this.sharedPost,
     );
   }
 
-  factory FeedDto.fromJson(Map<String, dynamic> json) =>
-      FeedDto(
+  factory FeedDto.fromJson(Map<String, dynamic> json) => FeedDto(
         postId: json['postId'] as int,
         caption: json['caption'] as String?,
         filesUrls: (json['filesUrls'] as List?)
             ?.map((e) => fullImageUrl(e as String?))
             .toList(),
-        userId: json['userId'] is int ? json['userId'] : int.parse(json['userId'].toString()),
+        userId: json['userId'] is int
+            ? json['userId']
+            : int.parse(json['userId'].toString()),
         userName: json['userName'] as String?,
         userImage: fullImageUrl(json['userImage'] as String?),
         reactionsCount: json['reactionsCount'] as int? ?? 0,
@@ -82,10 +87,12 @@ class FeedDto {
         isShared: json['isShared'] as bool? ?? false,
         date: json['date'] as String?,
         postType: json['postType'] as String?,
+        sharedPost: json['sharedPost'] != null
+            ? FeedDto.fromJson(json['sharedPost'] as Map<String, dynamic>)
+            : null,
       );
 
-  Map<String, dynamic> toJson() =>
-      {
+  Map<String, dynamic> toJson() => {
         'postId': postId,
         'caption': caption,
         'filesUrls': filesUrls,
@@ -96,6 +103,8 @@ class FeedDto {
         'commentsCount': commentsCount,
         'sharesCount': sharesCount,
         'isShared': isShared,
-        'date': date
+        'date': date,
+        'postType': postType,
+        'sharedPost': sharedPost?.toJson(),
       };
 }

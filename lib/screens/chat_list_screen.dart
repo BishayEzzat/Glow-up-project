@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/direct_message_cubit.dart';
 import '../api/direct_message_service.dart';
+import '../models/message_dto.dart';
 import 'chat_screen.dart';
+import '../theme/app_theme.dart';
 
 class ChatListScreen extends StatelessWidget {
   final int userId;
@@ -13,7 +16,14 @@ class ChatListScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => DirectMessageCubit(DirectMessageService())..fetchChats(userId),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Messages')),
+        backgroundColor: Colors.grey[850], // Dark background
+        appBar: AppBar(
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+          backgroundColor: AppTheme.surfaceColor, // App bar background
+        ),
         body: BlocBuilder<DirectMessageCubit, DmState>(
           builder: (context, state) {
             if (state is DmLoading) {

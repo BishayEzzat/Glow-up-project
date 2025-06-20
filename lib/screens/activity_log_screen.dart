@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../cubit/activity_log_cubit.dart';
 import '../api/activity_log_service.dart';
 import '../models/activity_log_dto.dart';
+import '../theme/app_theme.dart';
 
 class ActivityLogScreen extends StatefulWidget {
   final int userId;
@@ -32,8 +34,14 @@ class _ActivityLogScreenState extends State<ActivityLogScreen> with SingleTicker
     return BlocProvider(
       create: (_) => ActivityLogCubit(ActivityLogService())..fetchUserLogs(widget.userId),
       child: Scaffold(
+        backgroundColor: const Color(0xFF262424),
         appBar: AppBar(
-          title: const Text('Activity Logs'),
+          title: SvgPicture.asset(
+            'assets/second_logo.svg',
+            height: 30,
+          ),
+          backgroundColor: AppTheme.surfaceColor,
+          iconTheme: const IconThemeData(color: Color(0xFFFF0000)),
           bottom: TabBar(
             controller: _tabController,
             tabs: const [
